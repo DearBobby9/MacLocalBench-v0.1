@@ -1,6 +1,6 @@
 # MacLocalBench
 
-![A silver Mac mini on indigo-ruled benchmark worksheets](docs/media/maclocalbench-cover.jpg)
+![An Apple Mac mini with its logo and front ports visible, resting on indigo-ruled benchmark worksheets](docs/media/mac-mini-cover.jpg)
 
 MacLocalBench is an open benchmark for testing local AI on everyday work, from managing files and calendars to drafting email replies or picking up a batch job that stopped halfway. The broader goal is to let anyone turn what they actually delegate into a reproducible suite and see which models they can trust under their machine's memory and runtime limits.
 
