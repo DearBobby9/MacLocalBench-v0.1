@@ -1,0 +1,7 @@
+.local/
+runs/
+collaboration/
+data/grading_packets/
+data/judge_raw/
+__pycache__/
+.DS_Store

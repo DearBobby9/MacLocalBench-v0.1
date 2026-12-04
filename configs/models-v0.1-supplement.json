@@ -1,0 +1,45 @@
+{
+ "note": "Supplemental v0.1 candidates tested after phase2.",
+ "models": [
+  {
+   "id": "inkling-2-mini",
+   "repo": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+   "publisher": "thinkingmachines",
+   "revision": "af9152e595415dd13dce300f88fcadbc845fb659",
+   "weights_sha256": {
+    "model-00001-of-00004.safetensors": "75cbfb43a4ef7ee0d2c1738a597839b3142b9423f14e972e2ae224ab6e7a8d70",
+    "model-00002-of-00004.safetensors": "6f8239e6de29ac97ca3581fe39c16ee14b487d4af7d4f648b3b3c2c2bc7535ae",
+    "model-00003-of-00004.safetensors": "8df3372ec0b8857c31c9a5da785c9dc203b41ae7194674ee0f90493e13a45246",
+    "model-00004-of-00004.safetensors": "d3fa0638f62d097dca23c129526e1cbf9164cfb745887ab870f0d39b88ef044c"
+   },
+   "engine": "mlx_vlm.server",
+   "venv": "venv-mlxvlm",
+   "port": 8906,
+   "loading_mode": "local LM Studio Community MLX 4-bit",
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0
+   },
+   "sampling_source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/generation_config.json"
+  },
+  {
+   "id": "minicpm5-15b-a2.5b",
+   "repo": "openbmb/MiniCPM5-15B-A2.5B-MLX",
+   "revision": "cbc210b38e5af5c0992ac159dd4814ddc68c9239",
+   "weights_sha256": {
+    "model.safetensors": "ca6168b04de886fe174293a7d00181f6931d54683daace054a024837663943d1"
+   },
+   "engine": "mlx_vlm.server",
+   "engine_revision": "7b45b42afe641a54e3eacef6d048cb7bbeabeca4",
+   "venv": "venv-minicpm5",
+   "port": 8905,
+   "loading_mode": "local MLX affine 4-bit (group size 128), no draft model",
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "min_p": 0.0
+   },
+   "sampling_source": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B (thinking, general)"
+  }
+ ]
+}
