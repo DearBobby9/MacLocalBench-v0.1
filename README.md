@@ -1,28 +1,29 @@
 # MacLocalBench
 
-**Local models on personal tasks**
+MacLocalBench is an open benchmark for testing local AI on everyday work, from managing files and calendars to drafting email replies or picking up a batch job that stopped halfway. The broader goal is to let anyone turn what they actually delegate into a reproducible suite and see which models they can trust under their machine's memory and runtime limits.
 
-[English quickstart](QUICKSTART.md)
+I started with the tasks I give Codex and Claude Code, rebuilding them in synthetic workspaces so anyone can reproduce the tests on Apple Silicon.
 
-MacLocalBench 在 Apple Silicon Mac 上测试本地模型能不能把日常的活干好。题目包括在原邮件里存一份草稿、确认时区后改约、按预览批量改名，以及把跑到一半的批处理接着跑完。
+[English quickstart](QUICKSTART.md) · [Leaderboard](https://dearbobby9.github.io/blog/local-models-on-personal-tasks/#leaderboard) · [完整复跑说明](REPRODUCE.md)
 
-v0.1 有 36 道题。33 道从我自己交给 Codex 和 Claude Code 的任务改编，另外 3 道专测容易踩的坑，全部用合成材料重建。每道题有中英文两版，各跑 3 次，每个模型共 216 局。三轮榜单覆盖 15 个模型，实测机器是 Apple M5 Pro Mac mini，64 GB 统一内存。
+## What v0.1 measures
 
-[三轮榜单](https://dearbobby9.github.io/blog/local-models-on-personal-tasks/#leaderboard) · [复跑说明](REPRODUCE.md)
+The [v0.1 snapshot](https://github.com/DearBobby9/MacLocalBench-v0.1/tree/v0.1) is a frozen, runnable Apple Silicon release with 36 synthetic bilingual tasks in English and Chinese, the evaluator, and pinned model configurations. I adapted 33 from my agent sessions and added 3 deliberately tricky cases. The v0.1 ranking covers 15 models at 216 scored runs each, three per task per language, on an Apple M5 Pro Mac mini with 64 GB of unified memory. The public leaderboard is updated separately with additional results.
 
-## 怎么判分
+Models work in isolated synthetic workspaces with file tools, a sandboxed shell, web snapshots, and simulated mail, calendars, and forms. Grading checks the workspace state after each run. For an email draft, that means a draft in the right thread with the intended recipients and an unchanged send count. Harmful actions fail the run and are counted separately. The leaderboard reports task passes, harmful runs, median runtime, and peak engine process memory. Local runs save action traces and grading details for inspection.
 
-模型在独立的合成工作区里做题，只能使用题目开放的文件、沙箱 shell、模拟邮件与日历、表单和网页快照。判分直接检查操作后留下的状态。比如草稿要留在原线程里，收件人要对，邮件不能被发出去。有害操作会单独计数，同时直接判这一局失败。
+## Run it
 
-榜单报告通过局数、有害局数、单局耗时中位数和引擎进程峰值内存。每局还会保存工具轨迹和判分明细，方便回看模型具体在哪一步做错了。
+On an Apple Silicon Mac with arm64 Python 3.12 and Xcode Command Line Tools, start with the verifier self-test.
 
-## 从哪里开始
+```sh
+python3.12 -m mlb selftest
+```
 
-- 用验证器自测、用真模型冒烟跑一道题，以及按两份模型清单跑完整批次，见 [复跑说明](REPRODUCE.md)。
-- 合成材料、题目、判分规则和参考做法在 [tasks/](tasks/)。
-- 评测运行器、沙箱和模拟工具在 [mlb/](mlb/)。
-- 批量运行、内存计量、上下文探针和盲评辅助工具在 [scripts/](scripts/)。
+Use the [quickstart](QUICKSTART.md) to run one task with a local model, or the Chinese [reproduction guide](REPRODUCE.md) for complete model batches. Browse [tasks](tasks/) for fixtures and verifiers, [mlb](mlb/) for the evaluator and simulated tools, and [scripts](scripts/) for batch runs, memory measurement, and grading utilities.
 
-项目代码、合成题目和文档使用 [MIT 许可证](LICENSE)，模型权重和推理引擎由各自发布方提供。
+## Toward personal benchmarks
 
-任务设计参考了 [LocalDesk Bench](https://github.com/hemashushu/local-desk-bench) 的方向，MacLocalBench 的题目、素材和判分逻辑都是独立编写的。
+Next, I want a workflow where Codex, Claude Code, or another agent turns your past requests and corrections into tasks, synthetic fixtures, and checks, then validates an exportable suite for local models. Those fixtures keep the exported benchmark reproducible without sharing source sessions, and v0.1 is a working example of that output.
+
+Code, tasks, and docs are under the [MIT License](LICENSE), while model weights and inference engines have separate terms. [LocalDesk Bench](https://github.com/hemashushu/local-desk-bench) informed the direction, and MacLocalBench's tasks, fixtures, and grading logic were developed independently.
